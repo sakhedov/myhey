@@ -510,6 +510,4 @@ html { background-color: var(--background); }
 .page-enter { animation: stm-page-enter .28s cubic-bezier(.2,.8,.2,1); }
 @keyframes stm-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
 .sheet-in { animation: stm-sheet-in .35s cubic-bezier(.2,.8,.2,1); }
-@keyframes stm-splash-bar { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
-.splash-bar { animation: stm-splash-bar 1s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .page-enter, .sheet-in, .splash-bar { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .page-enter, .sheet-in { animation: none; } }

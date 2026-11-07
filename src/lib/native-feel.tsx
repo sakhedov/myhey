@@ -32,10 +32,6 @@ function isStandalone() {
   );
 }
 
-const PULL_TRIGGER = 72;
-
-
-/** iOS-style swipe from the left edge navigates back. */
 
 /** Light vibration on any button / link / tab press. */
 function useTapHaptics() {
