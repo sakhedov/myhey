@@ -170,7 +170,7 @@ function AuthPage() {
                     type="button"
                     onClick={async () => {
                       setError("");
-                      const res = await login(q.email, "Demo12345!", true);
+                      const res = await login(q.email, "StudentTM-Demo#2026", true);
                       if (!res.ok) setError(t("auth.invalid"));
                     }}
                     className="tap-target rounded-xl border border-border bg-background px-2 py-2.5 text-xs font-semibold transition-colors hover:bg-muted"
