@@ -497,3 +497,23 @@ html { background-color: var(--background); }
 
 .no-scrollbar{scrollbar-width:none}
 .no-scrollbar::-webkit-scrollbar{display:none}
+
+/* Soft page transition between sections. No transform: fixed bars inside pages stay pinned. */
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+.page-transition { animation: page-enter 220ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .page-transition { animation: none; } }
+
+/* App-like touch: no accidental text selection or browser long-press menu. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+img, a { -webkit-user-drag: none; }
+input, textarea, select, [contenteditable="true"], .selectable,
+.selectable *, pre, code {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}

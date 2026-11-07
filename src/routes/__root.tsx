@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -170,6 +171,15 @@ function InstallPromptBanner() {
   );
 }
 
+function PageTransition() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <div key={pathname} className="page-transition">
+      <Outlet />
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -205,7 +215,7 @@ function RootComponent() {
         <I18nProvider>
           <AuthProvider>
             {/* Required: nested routes render here. */}
-            <Outlet />
+            <PageTransition />
             <Toaster position="top-right" closeButton richColors />
             <InstallPromptBanner />
           </AuthProvider>
