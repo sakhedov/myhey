@@ -5,7 +5,8 @@ import { Card, EmptyState, PageHeader, Pill } from "@/components/app/ui-kit";
 import { ScheduleCard, lessonStatus } from "@/components/app/cards";
 import { useI18n } from "@/lib/i18n";
 import { courseById, group, lessons, teacherOfCourse, type Lesson } from "@/lib/demo-data";
-import { X } from "lucide-react";
+import { CalendarPlus, X } from "lucide-react";
+import { buildWeeklyIcs, downloadIcs } from "@/lib/calendar-export";
 
 export const Route = createFileRoute("/schedule")({
   head: () => ({
@@ -72,6 +73,25 @@ function SchedulePage() {
         >
           {DAY_NAMES[weekday - 1]} ·{" "}
           {now.toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+        </button>
+        <button
+          onClick={() =>
+            downloadIcs(
+              buildWeeklyIcs(
+                lessons.filter((l) => !l.cancelled).map((l) => ({
+                  id: l.id,
+                  title: courseById(l.courseId)?.name ?? "Lesson",
+                  location: l.room,
+                  weekday: l.weekday,
+                  start: l.start,
+                  end: l.end,
+                })),
+              ),
+            )
+          }
+          className="tap-target inline-flex items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground"
+        >
+          <CalendarPlus className="h-4 w-4" /> {t("schedule.addToCalendar")}
         </button>
       </div>
 
