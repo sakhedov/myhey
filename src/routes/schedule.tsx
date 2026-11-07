@@ -79,7 +79,7 @@ function SchedulePage() {
         todays.length === 0 ? (
           <EmptyState message={t("home.noClasses")} />
         ) : (
-          <div className="space-y-3">
+          <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
             {todays.map((l, index) => (
               <div
                 key={l.id}
@@ -106,7 +106,7 @@ function SchedulePage() {
               <h2 className="mb-2 text-sm font-medium text-muted-foreground">
                 {DAY_KEYS[d - 1]}
               </h2>
-              <div className="space-y-3">
+              <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
                 {byDay(d).map((l) => (
                   <ScheduleCard
                     key={l.id}

@@ -63,7 +63,7 @@ function AnnouncementsPage() {
       {list.length === 0 ? (
         <EmptyState message={t("empty.announcements")} icon={<Megaphone className="h-6 w-6" />} />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {list.map((a) => (
             <AnnouncementCard key={a.id} a={a} />
           ))}

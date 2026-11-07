@@ -88,7 +88,7 @@ function NotificationsPage() {
         <EmptyState message={t("empty.notifications")} icon={<Bell className="h-6 w-6" />} />
       ) : null}
       {!loading && visibleItems.length > 0 ? (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {visibleItems.map((n) => (
             <NotificationItem
               key={n.id}

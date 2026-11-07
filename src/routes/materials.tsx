@@ -74,7 +74,7 @@ function MaterialsPage() {
               <h2 className="mb-3 text-sm font-medium text-muted-foreground">
                 {course.name}
               </h2>
-              <div className="space-y-3">
+              <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
                 {items.map((m) => (
                   <MaterialCard key={m.id} m={m} />
                 ))}

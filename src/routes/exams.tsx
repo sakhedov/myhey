@@ -28,7 +28,7 @@ function ExamsPage() {
       {sorted.length === 0 ? (
         <EmptyState message={t("empty.exams")} icon={<FileText className="h-6 w-6" />} />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {sorted.map((e) => (
             <ExamCard key={e.id} exam={e} />
           ))}

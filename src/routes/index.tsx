@@ -97,9 +97,9 @@ function HomePage() {
 
   return (
     <AppShell allow={["student"]}>
-      <div className="animate-rise space-y-8">
+      <div className="animate-rise space-y-8 lg:grid lg:grid-flow-dense lg:grid-cols-[minmax(0,1fr)_minmax(20rem,24rem)] lg:content-start lg:items-start lg:gap-x-8 lg:gap-y-8 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_minmax(22rem,28rem)]">
         {next ? (
-          <Card className="bg-primary text-primary-foreground shadow-card">
+          <Card className="bg-primary text-primary-foreground shadow-card lg:col-start-1">
             <p className="text-xs font-medium opacity-80">
               {t("home.nextClass")}
             </p>
@@ -140,6 +140,7 @@ function HomePage() {
           )}
         </section>
 
+        <div className="space-y-8 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:sticky lg:top-24">
         <section>
           <SectionTitle title={t("home.tasks")} to="/tasks" label={t("home.viewAll")} />
           {upcomingTasks.length === 0 ? (
@@ -169,6 +170,7 @@ function HomePage() {
               ))}
           </div>
         </section>
+        </div>
 
         <section>
           <SectionTitle title={t("home.quickActions")} />

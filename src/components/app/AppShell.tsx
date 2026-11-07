@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import { RoleNav, type NavItem, type RoleKind } from "./role-nav";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, LANGUAGES, type Lang } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
 import type { Role } from "@/lib/demo-data";
@@ -114,13 +114,24 @@ const ROLE_CONFIG: Record<
 };
 
 export function AppShell({ children, allow }: { children: ReactNode; allow?: Role[] }) {
-  const { t } = useI18n();
+  const { t, lang, setLang } = useI18n();
   const { dark, toggle } = useTheme();
   const { user, ready, logout } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [searchOpen, setSearchOpen] = useState(false);
   const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const allowed = !user || !allow || allow.includes(user.role);
 
@@ -186,7 +197,7 @@ export function AppShell({ children, allow }: { children: ReactNode; allow?: Rol
 
   return (
     <div data-role={kind} data-theme={dark ? "dark" : "light"} className="app-shell min-h-screen bg-background text-foreground">
-      <div>
+      <div className="md:pl-20 lg:pl-64">
         {/* Sticky header */}
         <header
           className={
@@ -195,22 +206,33 @@ export function AppShell({ children, allow }: { children: ReactNode; allow?: Rol
               : "app-header sticky top-0 z-30 border-b border-border/80 bg-background shadow-soft"
           }
         >
-          <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
-            <Link to={home} preload="intent" className="flex items-center" aria-label={config.brand}>
+          <div className="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 md:h-16 md:px-6 xl:px-10">
+            <Link to={home} preload="intent" className="flex shrink-0 items-center" aria-label={config.brand}>
               <img src={logoLight.url} width={640} height={96} alt="Student TM" className="h-6 w-auto dark:hidden" />
               <img src={logoDark.url} width={640} height={100} alt="Student TM" className="hidden h-6 w-auto dark:block" />
             </Link>
-            <span className="hidden rounded-lg bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary sm:inline-flex">
+            <span className="hidden rounded-lg bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary sm:inline-flex md:hidden">
               {t(`role.${kind}`)}
             </span>
             <Button variant="outline"
               onClick={() => setSearchOpen(true)}
               aria-label={t("search.placeholder")}
-              className="glass-control tap-target ml-auto flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted"
+              className="glass-control tap-target ml-auto flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted md:w-64 md:justify-start lg:w-80"
             >
-              <Search className="h-4 w-4" />
-              <span className="hidden sm:inline">{t("search.placeholder")}</span>
+              <Search className="h-4 w-4 shrink-0" />
+              <span className="hidden truncate sm:inline">{t("search.placeholder")}</span>
+              <kbd className="ml-auto hidden rounded-md border border-border px-1.5 text-[10px] font-medium lg:inline">⌘K</kbd>
             </Button>
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+              aria-label={t("settings.language")}
+              className="glass-control tap-target hidden rounded-xl border border-border bg-card/60 px-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:block"
+            >
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>{l.code.toUpperCase()}</option>
+              ))}
+            </select>
             <Button variant="outline" size="icon"
               type="button"
               onClick={toggle}
@@ -235,11 +257,19 @@ export function AppShell({ children, allow }: { children: ReactNode; allow?: Rol
                 </span>
               ) : null}
             </Link>
+            <Link
+              to="/profile"
+              aria-label={t("nav.profile")}
+              className="hidden shrink-0 items-center gap-2 rounded-xl py-1 pl-1 pr-2 transition-colors hover:bg-muted lg:flex"
+            >
+              <span className="flex size-9 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary">{initials}</span>
+              <span className="max-w-32 truncate text-sm font-medium">{user.name}</span>
+            </Link>
           </div>
         </header>
 
         <main
-          className={`app-main mx-auto max-w-6xl px-4 pb-28 pt-5 md:pb-32${
+          className={`app-main mx-auto max-w-[90rem] px-4 pb-28 pt-5 md:px-6 md:pb-10 md:pt-6 xl:px-10 xl:pt-8${
             pathname.startsWith("/assistant") ? " assistant-main" : ""
           }`}
         >

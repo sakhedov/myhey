@@ -68,7 +68,7 @@ function EventsPage() {
       {allEvents.length === 0 ? (
         <EmptyState message={t("empty.events")} icon={<CalendarHeart className="h-6 w-6" />} />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {allEvents.map((e) => (
             <EventCard
               key={e.id}

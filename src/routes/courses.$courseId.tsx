@@ -83,7 +83,7 @@ function CourseDetail() {
       <ChipTabs items={TABS.map((id) => ({ id, label: id }))} value={tab} onChange={setTab} label={(x) => t(`courses.${x}`)} />
 
       {tab === "overview" ? (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           <Card>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">{t("courses.progress")}</span>
@@ -109,7 +109,7 @@ function CourseDetail() {
 
       {tab === "materials" ? (
         courseMaterials.length || publishedCourseMaterials.length ? (
-          <div className="space-y-3">
+          <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
             {courseMaterials.map((m) => (
               <MaterialCard key={m.id} m={m} />
             ))}
@@ -124,7 +124,7 @@ function CourseDetail() {
 
       {tab === "assignments" ? (
         courseTasks.length ? (
-          <div className="space-y-3">
+          <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
             {courseTasks.map((a) => (
               <AssignmentCard key={a.id} a={a} />
             ))}
@@ -151,7 +151,7 @@ function CourseDetail() {
       ) : null}
 
       {tab === "attendance" && att ? (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           <Card>
             <p className="text-xs text-muted-foreground">{t("attendance.overall")}</p>
             <p className="mt-1 text-3xl font-semibold">{att.percent}%</p>
@@ -168,7 +168,7 @@ function CourseDetail() {
       ) : null}
 
       {tab === "announcements" ? (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {courseAnnouncements.map((a) => (
             <AnnouncementCard key={a.id} a={a} />
           ))}
