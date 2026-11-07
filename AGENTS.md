@@ -13,6 +13,7 @@
 - Screens call same-origin `/api/*` server routes (content, profile, assistant); `src/lib/auth.tsx` patches `fetch` to attach the Cloud auth bearer token. Why: keeps the migrated app's screens unchanged.
 - `/api/*` handlers authenticate via `src/lib/server-actor.ts` (user-scoped client, RLS applies); the admin client is only for notification fan-out, storage signing and account creation after a role check.
 - Roles live in `user_roles` (highest of superadmin > admin > teacher > student via `primary_role`); never store roles on `profiles`.
+- The Drizzle migration set is intentionally empty: the existing `public` tables predate Drizzle and are not recorded in the journal, so new migrations must be additive only (never `CREATE TABLE` for a table that already exists) and history must never be reconstructed with `drizzle-kit generate`/`pull`.
 - Lesson files live in the private `lesson-materials` bucket; downloads are short-lived signed URLs returned with the list.
 - Mobile glass navigation uses a lazy client-only Glisse adapter; theme values and mobile surfaces stay in shared CSS, preserving desktop styling and avoiding browser effects during SSR.
 - The offline service worker registers only on published hosts; preview/dev hosts unregister it and clear caches. Why: it served stale dev modules on phones and broke loading.
