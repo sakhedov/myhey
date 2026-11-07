@@ -203,7 +203,7 @@ function IosInstallSheet() {
     return () => clearTimeout(t);
   }, []);
   if (!open) return null;
-  const tx = IOS_TEXT[lang] ?? IOS_TEXT.ru;
+  const tx = IOS_TEXT[lang] ?? IOS_TEXT.ru!;
   const close = () => {
     localStorage.setItem("stm.iosInstallDismissed", String(Date.now()));
     setOpen(false);
