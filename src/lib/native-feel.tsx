@@ -46,11 +46,11 @@ function PullToRefresh() {
       if (window.scrollY > 0 || e.touches.length !== 1) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("[role=dialog], textarea, input, [data-no-ptr]")) return;
-      state.current = { startY: e.touches[0].clientY, active: true, fired: false };
+      state.current = { startY: e.touches[0]!.clientY, active: true, fired: false };
     };
     const onMove = (e: TouchEvent) => {
       if (!state.current.active) return;
-      const dy = e.touches[0].clientY - state.current.startY;
+      const dy = (e.touches[0]?.clientY ?? state.current.startY) - state.current.startY;
       if (dy <= 0 || window.scrollY > 0) {
         setPull(0);
         return;
@@ -116,6 +116,7 @@ function useEdgeSwipeBack() {
     let tracking = false;
     const onStart = (e: TouchEvent) => {
       const t = e.touches[0];
+      if (!t) return;
       tracking = t.clientX < 24 && window.history.length > 1;
       startX = t.clientX;
       startY = t.clientY;
@@ -124,7 +125,7 @@ function useEdgeSwipeBack() {
       if (!tracking) return;
       tracking = false;
       const t = e.changedTouches[0];
-      if (t.clientX - startX > 90 && Math.abs(t.clientY - startY) < 60) {
+      if (t && t.clientX - startX > 90 && Math.abs(t.clientY - startY) < 60) {
         haptic(8);
         router.history.back();
       }
@@ -203,7 +204,7 @@ function IosInstallSheet() {
     return () => clearTimeout(t);
   }, []);
   if (!open) return null;
-  const tx = IOS_TEXT[lang] ?? IOS_TEXT.ru!;
+  const tx = IOS_TEXT[lang] ?? IOS_TEXT["ru"]!;
   const close = () => {
     localStorage.setItem("stm.iosInstallDismissed", String(Date.now()));
     setOpen(false);
