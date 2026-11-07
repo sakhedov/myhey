@@ -62,7 +62,7 @@ function TasksPage() {
       {list.length === 0 ? (
         <EmptyState message={t("empty.tasks")} />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {list.map((a) => (
             <AssignmentCard
               key={a.id}
