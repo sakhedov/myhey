@@ -50,36 +50,6 @@ function useTapHaptics() {
   }, []);
 }
 
-function Splash() {
-  const [phase, setPhase] = useState<"show" | "hide" | "gone">("show");
-  useEffect(() => {
-    if (!isStandalone() || sessionStorage.getItem("stm.splash")) {
-      setPhase("gone");
-      return;
-    }
-    sessionStorage.setItem("stm.splash", "1");
-    const a = setTimeout(() => setPhase("hide"), 650);
-    const b = setTimeout(() => setPhase("gone"), 1050);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(b);
-    };
-  }, []);
-  if (phase === "gone") return null;
-  return (
-    <div
-      aria-hidden
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-background transition-opacity duration-400"
-      style={{ opacity: phase === "hide" ? 0 : 1 }}
-    >
-      <img src="/icons/logo-128.webp" width={88} height={88} alt="" className="h-22 w-22 rounded-3xl shadow-xl" />
-      <p className="text-lg font-semibold tracking-tight text-foreground">Student TM</p>
-      <div className="h-1 w-24 overflow-hidden rounded-full bg-muted">
-        <div className="splash-bar h-full w-1/2 rounded-full bg-primary" />
-      </div>
-    </div>
-  );
-}
 
 const IOS_TEXT: Record<string, { title: string; body: string; step1: string; step2: string; ok: string }> = {
   ru: { title: "Установите Student TM", body: "Откройте приложение с экрана «Домой» — без адресной строки, как обычное приложение.", step1: "Нажмите «Поделиться» внизу Safari", step2: "Выберите «На экран «Домой»»", ok: "Понятно" },
@@ -153,7 +123,6 @@ export function NativeFeel() {
   usePageTransition();
   return (
     <>
-      <Splash />
       <IosInstallSheet />
     </>
   );
