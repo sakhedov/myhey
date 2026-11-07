@@ -22,7 +22,7 @@ function CoursesPage() {
   return (
     <AppShell>
       <PageHeader title={t("nav.courses")} subtitle={`${courses.length} · 2026`} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {courses.map((c) => (
           <CourseCard key={c.id} course={c} />
         ))}
