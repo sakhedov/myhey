@@ -1,0 +1,72 @@
+[
+ {
+  "capability": "code (Student TM app, TanStack Start)",
+  "source": "artifacts/student-hub-tm",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "schema",
+  "source": "raw SQL in content-server/profile api (no migrations in repo)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "records",
+  "source": "Replit Postgres",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user exports CSVs after preview"
+ },
+ {
+  "capability": "auth identities",
+  "source": "better-auth email/password",
+  "outcome": "migrate to Cloud auth",
+  "status": "pending",
+  "next_action": "user export of user + profiles tables"
+ },
+ {
+  "capability": "authorization (student/teacher/admin roles)",
+  "source": "profiles.role",
+  "outcome": "migrate to user_roles + RLS",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "file bytes (lesson materials)",
+  "source": "Replit Object Storage (GCS)",
+  "outcome": "migrate to Cloud storage",
+  "status": "pending",
+  "next_action": "user exports object files"
+ },
+ {
+  "capability": "AI study assistant",
+  "source": "ai SDK via Vercel/v0 gateway",
+  "outcome": "Lovable AI",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "api-server + mockup-sandbox",
+  "source": "health-check-only Express server, design sandbox",
+  "outcome": "drop (no app behavior)",
+  "status": "accepted",
+  "next_action": ""
+ },
+ {
+  "capability": "secrets",
+  "source": "DATABASE_URL, REPL_*, V0_*",
+  "outcome": "platform metadata, not needed",
+  "status": "accepted",
+  "next_action": ""
+ },
+ {
+  "capability": "verification",
+  "source": "",
+  "outcome": "",
+  "status": "partial",
+  "next_action": "lesson file upload not exercised; imported-user first login pending exports"
+ }
+]
