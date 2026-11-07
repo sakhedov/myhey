@@ -34,110 +34,8 @@ function isStandalone() {
 
 const PULL_TRIGGER = 72;
 
-function PullToRefresh() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const [pull, setPull] = useState(0);
-  const [refreshing, setRefreshing] = useState(false);
-  const state = useRef({ startY: 0, active: false, fired: false });
-
-  useEffect(() => {
-    const onStart = (e: TouchEvent) => {
-      if (window.scrollY > 0 || e.touches.length !== 1) return;
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("[role=dialog], textarea, input, [data-no-ptr]")) return;
-      state.current = { startY: e.touches[0]!.clientY, active: true, fired: false };
-    };
-    const onMove = (e: TouchEvent) => {
-      if (!state.current.active) return;
-      const dy = (e.touches[0]?.clientY ?? state.current.startY) - state.current.startY;
-      if (dy <= 0 || window.scrollY > 0) {
-        setPull(0);
-        return;
-      }
-      const eased = Math.min(110, dy * 0.5);
-      if (eased >= PULL_TRIGGER && !state.current.fired) {
-        state.current.fired = true;
-        haptic(10);
-      }
-      setPull(eased);
-    };
-    const onEnd = async () => {
-      if (!state.current.active) return;
-      state.current.active = false;
-      if (state.current.fired) {
-        setRefreshing(true);
-        setPull(PULL_TRIGGER);
-        try {
-          await Promise.all([queryClient.invalidateQueries(), router.invalidate()]);
-          window.dispatchEvent(new Event("focus"));
-        } finally {
-          setTimeout(() => {
-            setRefreshing(false);
-            setPull(0);
-          }, 400);
-        }
-      } else setPull(0);
-    };
-    window.addEventListener("touchstart", onStart, { passive: true });
-    window.addEventListener("touchmove", onMove, { passive: true });
-    window.addEventListener("touchend", onEnd);
-    return () => {
-      window.removeEventListener("touchstart", onStart);
-      window.removeEventListener("touchmove", onMove);
-      window.removeEventListener("touchend", onEnd);
-    };
-  }, [queryClient, router]);
-
-  if (pull === 0 && !refreshing) return null;
-  const progress = Math.min(1, pull / PULL_TRIGGER);
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] flex justify-center"
-      style={{ transform: `translateY(calc(env(safe-area-inset-top) + ${pull - 40}px))`, transition: state.current.active ? "none" : "transform .25s ease" }}
-    >
-      <div className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card shadow-lg">
-        <div
-          className={`h-5 w-5 rounded-full border-2 border-primary border-t-transparent ${refreshing ? "animate-spin" : ""}`}
-          style={{ transform: refreshing ? undefined : `rotate(${progress * 300}deg)`, opacity: 0.4 + progress * 0.6 }}
-        />
-      </div>
-    </div>
-  );
-}
 
 /** iOS-style swipe from the left edge navigates back. */
-function useEdgeSwipeBack() {
-  const router = useRouter();
-  useEffect(() => {
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-    const onStart = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (!t) return;
-      tracking = t.clientX < 24 && window.history.length > 1;
-      startX = t.clientX;
-      startY = t.clientY;
-    };
-    const onEnd = (e: TouchEvent) => {
-      if (!tracking) return;
-      tracking = false;
-      const t = e.changedTouches[0];
-      if (t && t.clientX - startX > 90 && Math.abs(t.clientY - startY) < 60) {
-        haptic(8);
-        router.history.back();
-      }
-    };
-    window.addEventListener("touchstart", onStart, { passive: true });
-    window.addEventListener("touchend", onEnd, { passive: true });
-    return () => {
-      window.removeEventListener("touchstart", onStart);
-      window.removeEventListener("touchend", onEnd);
-    };
-  }, [router]);
-}
 
 /** Light vibration on any button / link / tab press. */
 function useTapHaptics() {
@@ -252,12 +150,10 @@ function usePageTransition() {
 
 export function NativeFeel() {
   useTapHaptics();
-  useEdgeSwipeBack();
   usePageTransition();
   return (
     <>
       <Splash />
-      <PullToRefresh />
       <IosInstallSheet />
     </>
   );
