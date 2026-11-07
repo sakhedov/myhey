@@ -1,4 +1,3 @@
-import { setAppBadge } from "@/lib/native-feel";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import logoLight from "@/assets/student-logo-light.png.asset.json";
@@ -154,11 +153,7 @@ export function AppShell({ children, allow }: { children: ReactNode; allow?: Rol
         const response = await fetch("/api/content?type=notifications", { credentials: "include" });
         if (!response.ok) return;
         const payload = (await response.json()) as { items?: Array<{ read: boolean }> };
-        if (active) {
-          const count = payload.items?.filter((item) => !item.read).length ?? 0;
-          setUnread(count);
-          setAppBadge(count);
-        }
+        if (active) setUnread(payload.items?.filter((item) => !item.read).length ?? 0);
       } catch {
         // Keep the last known badge count while the service is temporarily unavailable.
       }

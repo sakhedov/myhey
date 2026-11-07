@@ -497,17 +497,3 @@ html { background-color: var(--background); }
 
 .no-scrollbar{scrollbar-width:none}
 .no-scrollbar::-webkit-scrollbar{display:none}
-
-/* Native app feel */
-@media (pointer: coarse) {
-  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  input, textarea, [contenteditable], p, .selectable { -webkit-user-select: text; user-select: text; }
-  img { -webkit-user-drag: none; }
-  button, a, [role="button"] { transition: transform .12s ease; }
-  button:active:not(:disabled), a:active, [role="button"]:active { transform: scale(0.97); }
-}
-@keyframes stm-page-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.page-enter { animation: stm-page-enter .28s cubic-bezier(.2,.8,.2,1); }
-@keyframes stm-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
-.sheet-in { animation: stm-sheet-in .35s cubic-bezier(.2,.8,.2,1); }
-@media (prefers-reduced-motion: reduce) { .page-enter, .sheet-in { animation: none; } }

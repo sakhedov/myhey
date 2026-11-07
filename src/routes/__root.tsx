@@ -17,7 +17,6 @@ import { I18nProvider } from "../lib/i18n";
 import { AuthProvider } from "../lib/auth";
 import { ThemeProvider } from "../lib/theme";
 import { Toaster } from "../components/ui/sonner";
-import { NativeFeel } from "../lib/native-feel";
 
 function NotFoundComponent() {
   return (
@@ -209,7 +208,6 @@ function RootComponent() {
             <Outlet />
             <Toaster position="top-right" closeButton richColors />
             <InstallPromptBanner />
-            <NativeFeel />
           </AuthProvider>
         </I18nProvider>
       </ThemeProvider>

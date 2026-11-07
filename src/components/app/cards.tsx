@@ -290,6 +290,37 @@ export function AnnouncementCard({ a }: { a: Announcement }) {
   );
 }
 
+function downloadIcs(e: UniEvent) {
+  const start = new Date(e.date);
+  const end = new Date(start.getTime() + 2 * 3600000);
+  const fmt = (d: Date) =>
+    d
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .replace(/\.\d{3}/, "");
+  const esc = (s: string) => s.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Student TM//EN",
+    "BEGIN:VEVENT",
+    `UID:${e.id}@student.tm`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(start)}`,
+    `DTEND:${fmt(end)}`,
+    `SUMMARY:${esc(e.title)}`,
+    `LOCATION:${esc(e.place)}`,
+    `DESCRIPTION:${esc(e.description)}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${e.id}.ics`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export function EventCard({
   e,
@@ -327,6 +358,9 @@ export function EventCard({
           variant={registered ? "secondary" : "default"}
         >
           {registered ? t("events.registered") : registering ? "…" : t("events.register")}
+        </Button>
+        <Button onClick={() => downloadIcs(e)} variant="outline">
+          {t("events.addCalendar")}
         </Button>
       </div>
     </Card>
