@@ -21,6 +21,8 @@ import {
   FileText,
   Clock,
   MapPin,
+  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -45,11 +47,11 @@ export const Route = createFileRoute("/")({
 
 const quickActions = [
   { to: "/schedule", key: "nav.schedule", icon: CalendarDays, tone: "bg-tile-blue" },
-  { to: "/grades", key: "nav.grades", icon: GraduationCap, tone: "bg-tile-orange" },
-  { to: "/attendance", key: "nav.attendance", icon: CheckSquare, tone: "bg-tile-green" },
-  { to: "/tasks", key: "nav.tasks", icon: ClipboardList, tone: "bg-tile-violet" },
-  { to: "/courses", key: "nav.courses", icon: BookOpen, tone: "bg-tile-pink" },
-  { to: "/materials", key: "nav.materials", icon: FileText, tone: "bg-tile-teal" },
+  { to: "/grades", key: "nav.grades", icon: GraduationCap, tone: "bg-tile-blue" },
+  { to: "/attendance", key: "nav.attendance", icon: CheckSquare, tone: "bg-tile-blue" },
+  { to: "/tasks", key: "nav.tasks", icon: ClipboardList, tone: "bg-tile-blue" },
+  { to: "/courses", key: "nav.courses", icon: BookOpen, tone: "bg-tile-blue" },
+  { to: "/materials", key: "nav.materials", icon: FileText, tone: "bg-tile-blue" },
 ] as const;
 
 function HomePage() {
@@ -179,7 +181,7 @@ function HomePage() {
               <Link
                 key={q.to}
                 to={q.to}
-                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[26px] bg-card p-2 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[26px] border border-tile-blue/15 bg-tile-blue/10 p-2 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className={`flex size-11 shrink-0 items-center justify-center rounded-full text-tile-foreground ${q.tone}`}>
                   <q.icon className="size-5" strokeWidth={2.4} />
@@ -192,14 +194,28 @@ function HomePage() {
           </div>
         </section>
 
-        <Link to="/assistant" className="block">
-          <Card contentClassName="flex items-center justify-between gap-3 !py-0">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold leading-tight">{t("nav.ai")}</p>
-              <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{t("ai.desc")}</p>
+        <Link
+          to="/assistant"
+          className="group relative block overflow-hidden rounded-[26px] bg-gradient-to-br from-tile-blue to-primary p-5 text-tile-foreground shadow-card transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-tile-foreground/15 blur-2xl" />
+          <div className="relative flex items-center gap-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-tile-foreground/20 backdrop-blur">
+              <Sparkles className="size-6" strokeWidth={2.2} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <p className="text-base font-semibold leading-tight">{t("nav.ai")}</p>
+                <span className="inline-flex items-center gap-1 rounded-full bg-tile-foreground/20 px-2 py-0.5 text-[10px] font-semibold">
+                  <span className="size-1.5 rounded-full bg-tile-green" /> 24/7
+                </span>
+              </div>
+              <p className="mt-1 line-clamp-2 text-xs opacity-90">{t("ai.desc")}</p>
             </div>
-            <span className="shrink-0 text-lg text-muted-foreground">›</span>
-          </Card>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tile-foreground/20 transition-transform group-hover:translate-x-0.5">
+              <ArrowRight className="size-4" />
+            </span>
+          </div>
         </Link>
       </div>
     </AppShell>
