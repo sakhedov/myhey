@@ -49,7 +49,10 @@ function GradesPage() {
           const course = courses.find((c) => c.id === g.courseId);
           return (
             <div key={g.id}>
-              <p className="mb-2 text-sm font-semibold">{course?.name}</p>
+              <p className="mb-2 flex items-center gap-2 text-sm font-semibold">
+                <span className="h-4 w-1 shrink-0 rounded-full bg-tile-blue" />
+                {course?.name}
+              </p>
               <div className="grid grid-cols-4 gap-2 text-center text-xs">
                 {(["midterm", "final", "assignments", "exams"] as const).map((k) => (
                   <div key={k} className="rounded-lg bg-muted px-2 py-2">
