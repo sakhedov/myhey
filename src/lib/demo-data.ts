@@ -168,14 +168,14 @@ export const teachers: Teacher[] = [
 ];
 
 export const courses: Course[] = [
-  { id: "c1", universityId: "u1", programId: "p1", code: "PHY", name: "Physics", teacherId: "t1", credits: 3, progress: 48, grade: 78, color: "oklch(0.64 0.13 60)" },
-  { id: "c2", universityId: "u1", programId: "p1", code: "ESP", name: "English for Special Purposes", teacherId: "t2", credits: 4, progress: 74, grade: 92, color: "oklch(0.6 0.12 200)" },
-  { id: "c3", universityId: "u1", programId: "p1", code: "CALC", name: "Calculus", teacherId: "t3", credits: 4, progress: 61, grade: 81, color: "oklch(0.62 0.13 150)" },
-  { id: "c4", universityId: "u1", programId: "p1", code: "IP", name: "Introduction to Programming", teacherId: "t4", credits: 5, progress: 68, grade: 87, color: "oklch(0.55 0.15 262)" },
-  { id: "c5", universityId: "u1", programId: "p1", code: "CCT", name: "Contemporary Computer Technologies", teacherId: "t5", credits: 5, progress: 57, grade: 85, color: "oklch(0.58 0.14 290)" },
-  { id: "c6", universityId: "u1", programId: "p1", code: "PE", name: "Physical Education", teacherId: "t6", credits: 2, progress: 80, grade: 94, color: "oklch(0.6 0.13 30)" },
-  { id: "c7", universityId: "u1", programId: "p1", code: "ISE", name: "Introduction to Software Engineering", teacherId: "t7", credits: 4, progress: 70, grade: 89, color: "oklch(0.6 0.12 330)" },
-  { id: "c8", universityId: "u1", programId: "p1", code: "FTL", name: "Foundations of Turkmenistan’s Legislation", teacherId: "t8", credits: 3, progress: 40, grade: 83, color: "oklch(0.56 0.14 240)" },
+  { id: "c1", universityId: "u1", programId: "p1", code: "PHY", name: "Physics", teacherId: "t1", credits: 3, progress: 48, grade: 78, color: "var(--tile-blue)" },
+  { id: "c2", universityId: "u1", programId: "p1", code: "ESP", name: "English for Special Purposes", teacherId: "t2", credits: 4, progress: 74, grade: 92, color: "var(--tile-blue)" },
+  { id: "c3", universityId: "u1", programId: "p1", code: "CALC", name: "Calculus", teacherId: "t3", credits: 4, progress: 61, grade: 81, color: "var(--tile-blue)" },
+  { id: "c4", universityId: "u1", programId: "p1", code: "IP", name: "Introduction to Programming", teacherId: "t4", credits: 5, progress: 68, grade: 87, color: "var(--tile-blue)" },
+  { id: "c5", universityId: "u1", programId: "p1", code: "CCT", name: "Contemporary Computer Technologies", teacherId: "t5", credits: 5, progress: 57, grade: 85, color: "var(--tile-blue)" },
+  { id: "c6", universityId: "u1", programId: "p1", code: "PE", name: "Physical Education", teacherId: "t6", credits: 2, progress: 80, grade: 94, color: "var(--tile-blue)" },
+  { id: "c7", universityId: "u1", programId: "p1", code: "ISE", name: "Introduction to Software Engineering", teacherId: "t7", credits: 4, progress: 70, grade: 89, color: "var(--tile-blue)" },
+  { id: "c8", universityId: "u1", programId: "p1", code: "FTL", name: "Foundations of Turkmenistan’s Legislation", teacherId: "t8", credits: 3, progress: 40, grade: 83, color: "var(--tile-blue)" },
 ];
 
 const T = (h: number, m = 0) => `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
