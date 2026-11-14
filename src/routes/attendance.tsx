@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/app/AppShell";
 import { Card, PageHeader, Pill, ProgressBar } from "@/components/app/ui-kit";
 import { AttendanceCard } from "@/components/app/cards";
+import { MakeupsSection } from "@/components/app/MakeupsSection";
 import { useI18n } from "@/lib/i18n";
 import { attendance, courseById } from "@/lib/demo-data";
 
@@ -44,6 +45,8 @@ function AttendancePage() {
           <AttendanceCard key={a.courseId} courseId={a.courseId} percent={a.percent} />
         ))}
       </div>
+
+      <MakeupsSection />
 
       <h2 className="mb-3 mt-8 text-sm font-medium text-muted-foreground">
         {t("attendance.history")}
