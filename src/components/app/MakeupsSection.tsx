@@ -6,12 +6,13 @@ import { attendance, courseById, teacherOfCourse } from "@/lib/demo-data";
 
 type Status = "pending" | "review" | "accepted" | "overdue";
 
-const L: Record<Lang, Record<string, string>> = {
+const L: Record<Lang, Record<"title"|"missed"|"due"|"submit"|Status|"none"|"count", string>> = {
   tk: { title: "Otrabotkalar", missed: "Goýberilen sapak", due: "Möhleti", submit: "Hasabat tabşyr", pending: "Garaşylýar", review: "Barlanýar", accepted: "Kabul edildi", overdue: "Möhleti geçen", none: "Otrabotka ýok", count: "işlenmeli" },
   ru: { title: "Отработки", missed: "Пропущено занятие", due: "Срок", submit: "Сдать отчёт", pending: "Требуется", review: "На проверке", accepted: "Зачтено", overdue: "Просрочено", none: "Отработок нет", count: "к отработке" },
   en: { title: "Make-up work", missed: "Missed class", due: "Due", submit: "Submit report", pending: "Pending", review: "Under review", accepted: "Accepted", overdue: "Overdue", none: "No make-ups", count: "to make up" },
 };
-const tone: Record<Status, string> = { pending: "warning", review: "primary", accepted: "success", overdue: "danger" };
+type _S = Status;
+const tone: Record<_S, string> = { pending: "warning", review: "primary", accepted: "success", overdue: "danger" };
 
 const base = attendance
   .flatMap((a) => a.history.filter((h) => h.status === "absent").map((h) => ({ courseId: a.courseId, date: h.date })))
