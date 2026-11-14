@@ -19,6 +19,7 @@ import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ExamsRouteImport } from './routes/exams'
 import { Route as GradesRouteImport } from './routes/grades'
+import { Route as MakeupsRouteImport } from './routes/makeups'
 import { Route as MaterialsRouteImport } from './routes/materials'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -81,6 +82,11 @@ const ExamsRoute = ExamsRouteImport.update({
 const GradesRoute = GradesRouteImport.update({
   id: '/grades',
   path: '/grades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MakeupsRoute = MakeupsRouteImport.update({
+  id: '/makeups',
+  path: '/makeups',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaterialsRoute = MaterialsRouteImport.update({
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/exams': typeof ExamsRoute
   '/grades': typeof GradesRoute
+  '/makeups': typeof MakeupsRoute
   '/materials': typeof MaterialsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/exams': typeof ExamsRoute
   '/grades': typeof GradesRoute
+  '/makeups': typeof MakeupsRoute
   '/materials': typeof MaterialsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/exams': typeof ExamsRoute
   '/grades': typeof GradesRoute
+  '/makeups': typeof MakeupsRoute
   '/materials': typeof MaterialsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/exams'
     | '/grades'
+    | '/makeups'
     | '/materials'
     | '/notifications'
     | '/profile'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/exams'
     | '/grades'
+    | '/makeups'
     | '/materials'
     | '/notifications'
     | '/profile'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/exams'
     | '/grades'
+    | '/makeups'
     | '/materials'
     | '/notifications'
     | '/profile'
@@ -312,6 +324,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   ExamsRoute: typeof ExamsRoute
   GradesRoute: typeof GradesRoute
+  MakeupsRoute: typeof MakeupsRoute
   MaterialsRoute: typeof MaterialsRoute
   NotificationsRoute: typeof NotificationsRoute
   ProfileRoute: typeof ProfileRoute
@@ -395,6 +408,13 @@ declare module '@tanstack/react-router' {
       path: '/grades'
       fullPath: '/grades'
       preLoaderRoute: typeof GradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/makeups': {
+      id: '/makeups'
+      path: '/makeups'
+      fullPath: '/makeups'
+      preLoaderRoute: typeof MakeupsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/materials': {
@@ -515,6 +535,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   ExamsRoute: ExamsRoute,
   GradesRoute: GradesRoute,
+  MakeupsRoute: MakeupsRoute,
   MaterialsRoute: MaterialsRoute,
   NotificationsRoute: NotificationsRoute,
   ProfileRoute: ProfileRoute,

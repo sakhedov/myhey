@@ -24,6 +24,7 @@ import {
   MapPin,
   Sparkles,
   ArrowRight,
+  RotateCcw,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -50,6 +51,7 @@ const quickActions = [
   { to: "/schedule", key: "nav.schedule", icon: CalendarDays, tone: "bg-tile-blue" },
   { to: "/grades", key: "nav.grades", icon: GraduationCap, tone: "bg-tile-blue" },
   { to: "/attendance", key: "nav.attendance", icon: CheckSquare, tone: "bg-tile-blue" },
+  { to: "/makeups", key: "nav.makeups", icon: RotateCcw, tone: "bg-tile-blue" },
   { to: "/tasks", key: "nav.tasks", icon: ClipboardList, tone: "bg-tile-blue" },
   { to: "/courses", key: "nav.courses", icon: BookOpen, tone: "bg-tile-blue" },
   { to: "/materials", key: "nav.materials", icon: FileText, tone: "bg-tile-blue" },
