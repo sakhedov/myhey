@@ -1,3 +1,4 @@
+import { MakeupsSection } from "@/components/app/MakeupsSection";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/app/AppShell";
@@ -141,6 +142,8 @@ function HomePage() {
             </div>
           )}
         </section>
+
+        <MakeupsSection />
 
         <div className="space-y-8 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:sticky lg:top-24">
         <section>

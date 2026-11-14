@@ -31,6 +31,7 @@ function AttendancePage() {
   return (
     <AppShell allow={["student", "teacher"]}>
       <PageHeader title={t("nav.attendance")} />
+      <MakeupsSection />
 
       <Card className="mb-5">
         <p className="text-xs font-medium text-muted-foreground">{t("attendance.overall")}</p>
@@ -46,7 +47,6 @@ function AttendancePage() {
         ))}
       </div>
 
-      <MakeupsSection />
 
       <h2 className="mb-3 mt-8 text-sm font-medium text-muted-foreground">
         {t("attendance.history")}
