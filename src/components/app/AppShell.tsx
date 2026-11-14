@@ -25,6 +25,7 @@ import {
   X,
   LogOut,
   type LucideIcon,
+  RotateCcw,
 } from "lucide-react";
 import { RoleNav, type NavItem, type RoleKind } from "./role-nav";
 import { Button } from "@/components/ui/button";
@@ -69,6 +70,7 @@ const ROLE_CONFIG: Record<
     more: [
       { to: "/grades", icon: GraduationCap, key: "nav.grades" },
       { to: "/attendance", icon: CheckSquare, key: "nav.attendance" },
+      { to: "/makeups", icon: RotateCcw, key: "nav.makeups" },
       { to: "/exams", icon: FileText, key: "nav.exams" },
       { to: "/materials", icon: BookOpen, key: "nav.materials" },
       { to: "/announcements", icon: Megaphone, key: "nav.announcements" },
@@ -89,6 +91,7 @@ const ROLE_CONFIG: Record<
       { to: "/tasks", icon: ClipboardList, key: "nav.tasks" },
       { to: "/grades", icon: GraduationCap, key: "nav.grades" },
       { to: "/attendance", icon: CheckSquare, key: "nav.attendance" },
+      { to: "/makeups", icon: RotateCcw, key: "nav.makeups" },
       { to: "/announcements", icon: Megaphone, key: "nav.announcements" },
     ],
     more: [

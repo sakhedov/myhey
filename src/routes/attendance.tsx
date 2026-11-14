@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/app/AppShell";
 import { Card, PageHeader, Pill, ProgressBar } from "@/components/app/ui-kit";
 import { AttendanceCard } from "@/components/app/cards";
-import { MakeupsSection } from "@/components/app/MakeupsSection";
 import { useI18n } from "@/lib/i18n";
 import { attendance, courseById } from "@/lib/demo-data";
 
@@ -31,7 +30,6 @@ function AttendancePage() {
   return (
     <AppShell allow={["student", "teacher"]}>
       <PageHeader title={t("nav.attendance")} />
-      <MakeupsSection />
 
       <Card className="mb-5">
         <p className="text-xs font-medium text-muted-foreground">{t("attendance.overall")}</p>
