@@ -31,7 +31,7 @@ export function MakeupsSection() {
   const open = items.filter((i) => i.status === "pending" || i.status === "overdue").length;
 
   return (
-    <section className="mt-8">
+    <section className="mb-8">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-sm font-medium text-muted-foreground">{s.title}</h2>
         {open > 0 && <Pill tone="warning">{open} {s.count}</Pill>}
