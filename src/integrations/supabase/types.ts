@@ -29,6 +29,7 @@ export type Database = {
           place: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           author_id?: string | null
@@ -65,6 +66,7 @@ export type Database = {
           event_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -88,6 +90,7 @@ export type Database = {
           owner_id: string
           size_bytes: number
         }
+        ComputedFields: never
         Insert: {
           content_type: string
           created_at?: string
@@ -126,6 +129,7 @@ export type Database = {
           title: string
           uploader_id: string
         }
+        ComputedFields: never
         Insert: {
           content_type: string
           course_id: string
@@ -177,6 +181,7 @@ export type Database = {
           user_id: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -226,6 +231,7 @@ export type Database = {
           source_id: string | null
           text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           href?: string | null
@@ -254,6 +260,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
