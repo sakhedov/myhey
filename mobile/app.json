@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Student TM",
+    "slug": "student-tm-mobile",
+    "scheme": "studenttm",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "tm.student.app" },
+    "android": { "package": "tm.student.app", "edgeToEdgeEnabled": true },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": false }
+  }
+}
